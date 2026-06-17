@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantiScore – Análise Probabilística Esportiva</title>
+    <!-- Primary color used by browsers to tint the UI on mobile devices -->
+    <meta name="theme-color" content="#00B050">
+    <link rel="stylesheet" href="style.css">
+    <!-- Progressive Web App manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <!-- Chart.js for visualisations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="icon-192.png" alt="QuantiScore logo" width="40" height="40">
+            <h1>QuantiScore</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" data-nav>Início</a></li>
+                <li><a href="#analysis" data-nav>Nova Análise</a></li>
+                <li><a href="#about" data-nav>Metodologia</a></li>
+                <li><a href="#contact" data-nav>Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!-- Home / Landing Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <h2>Análise probabilística baseada em <span>dados</span>, não em palpites.</h2>
+                    <p>Utilize modelos estatísticos avançados, teoria dos jogos e dados confiáveis para estimar probabilidades reais e identificar valor no mercado.</p>
+                    <button id="startAnalysisBtn">Começar Análise</button>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>Modelagem Quantitativa</h3>
+                    <p>Combinação de Poisson, ELO Rating, regressão e atualizações bayesianas para precificar partidas.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Transparência Total</h3>
+                    <p>Justificamos cada variável, atribuimos pesos e mostramos o grau de confiança nas previsões.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>PWA Offline</h3>
+                    <p>Acesse suas análises onde estiver, mesmo sem conexão. O app funciona offline graças à tecnologia PWA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Page -->
+        <section id="analysis" class="page">
+            <h2>Nova Análise</h2>
+            <form id="analysisForm">
+                <!-- Novos campos simplificados -->
+                <div class="form-group">
+                    <label for="teamA">Time A:</label>
+                    <input type="text" id="teamA" name="teamA" placeholder="Nome do Time A" required>
+                </div>
+                <div class="form-group">
+                    <label for="teamB">Time B:</label>
+                    <input type="text" id="teamB" name="teamB" placeholder="Nome do Time B" required>
+                </div>
+                <div class="form-group">
+                    <label for="competition">Competição:</label>
+                    <input type="text" id="competition" name="competition" placeholder="Nome da competição (liga, copa etc.)" required>
+                </div>
+                <div class="form-group">
+                    <label for="matchDate">Data do Jogo:</label>
+                    <input type="date" id="matchDate" name="matchDate" required>
+                </div>
+                <!-- Opções de coleta automática de dados -->
+                <fieldset class="form-group">
+                    <legend>Opções de análise</legend>
+                    <label><input type="checkbox" id="autoStats" name="autoStats" checked> Consultar estatísticas automaticamente</label><br>
+                    <label><input type="checkbox" id="autoMarket" name="autoMarket" checked> Consultar mercado automaticamente</label><br>
+                    <label><input type="checkbox" id="autoClimate" name="autoClimate" checked> Consultar clima e ambientação</label><br>
+                    <label><input type="checkbox" id="autoModel" name="autoModel" checked> Executar modelo quantitativo completo</label>
+                </fieldset>
+                <div class="form-actions">
+                    <button type="submit" id="calculateBtn">Gerar Análise</button>
+                    <button type="button" id="cancelBtn">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Result Page -->
+        <section id="result" class="page">
+            <h2>Resultado da Análise</h2>
+            <div id="executiveSummary" class="panel"></div>
+            <div class="charts">
+                <canvas id="probChart" width="350" height="350"></canvas>
+                <canvas id="scoreChart" width="350" height="350"></canvas>
+                <canvas id="confidenceChart" width="350" height="350"></canvas>
+            </div>
+            <div class="probabilities panel">
+                <h3>Probabilidades Principais</h3>
+                <ul id="mainProbs"></ul>
+            </div>
+            <div class="derived panel">
+                <h3>Mercados Derivados</h3>
+                <ul id="derivedList"></ul>
+            </div>
+            <div class="risks panel">
+                <h3>Fatores de Risco</h3>
+                <ul id="riskList"></ul>
+            </div>
+            <div class="verdict panel">
+                <h3>Veredito Final</h3>
+                <div id="finalVerdict"></div>
+            </div>
+            <button id="newAnalysisBtn">Nova Análise</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="page">
+            <h2>Metodologia</h2>
+            <p>Esta aplicação segue rigorosamente um processo de análise em dez etapas para estimar probabilidades reais em eventos esportivos. O algoritmo combina métricas de forma recente, forças ofensivas e defensivas, mando de campo, condições de elenco, fadiga, motivação, confronto tático, análise do mercado e modelagem matemática (ELO Rating, Distribuição de Poisson, Regressão e Bayes) para chegar a uma estimativa probabilística final.</p>
+            <p>O objetivo não é prever vencedores, mas identificar onde o mercado pode estar superestimando ou subestimando um resultado. Cada variável é considerada com peso específico e todas as incertezas são apresentadas de maneira transparente.</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page">
+            <h2>Contato</h2>
+            <p>Tem dúvidas ou sugestões? Entre em contato pelo e‑mail <a href="mailto:contato@quantiscore.com">contato@quantiscore.com</a> ou acompanhe as atualizações em nossas redes sociais.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; <span id="currentYear"></span> QuantiScore — Todos os direitos reservados.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
